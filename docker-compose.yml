@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  vodsinvite-bot:
+    build: .
+    container_name: vodsinvite-bot
+    restart: always
+    env_file: .env
+    volumes:
+      - ./bot/database.sqlite:/app/bot/database.sqlite
+      - ./bot/logs:/app/bot/logs
+    ports:
+      - "3000:3000"
+    command: sh -c "node bot/index.js & node website/server.js"
